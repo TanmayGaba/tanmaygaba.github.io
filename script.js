@@ -8,7 +8,13 @@ const DATA = {
   name: "Tanmay Gaba",
   initials: "TG",
   greeting: "Hi, I am Tanmay!",
-  headline: "I build automation and data-led journeys that cut turnaround time in health insurance.",
+  headline: "I build *automation* and *data-led journeys* that cut turnaround time in health insurance.",
+  stats: [
+    { value: 47, suffix: "%", label: "verification automated with OCR" },
+    { value: 70, suffix: "%", label: "of health check-up bookings through the app journey" },
+    { value: 62, prefix: "\u20B9", suffix: " lakh", label: "saved at Spinny" },
+    { value: 75, suffix: "%", label: "revenue increase at OYO" }
+  ],
   intro: "Assistant Product Manager at Policybazaar, working on bots, OCR and app journeys for policy servicing. Before this, analytics at Spinny and OYO. I like work where a number moves and a customer feels it.",
   email: "tanmaygaba0024@gmail.com",
   resumePdf: "resume.pdf",
@@ -127,6 +133,10 @@ const a = (label, url, cls) => {
 };
 const rich = (t) => t.split(/\*(.+?)\*/g).map((s, i) => (i % 2 ? h("em", "", s) : s));
 const plain = (t) => t.replace(/\*/g, "");
+/* Make numbers stand out */
+const emph = (t) => String(t).split(/(\u20B9\d[\d.,]*(?: (?:crore|lakh)s?)?|\d[\d.,]*(?:%| lakhs?| crore| days?| minutes?))/gi).map((x, i) => (i % 2 ? h("strong", "num", x) : x));
+document.documentElement.classList.add("js");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.title = DATA.pageTitle || DATA.name;
 const main = document.getElementById("main");
@@ -139,13 +149,19 @@ if (DATA.resumePdf) { const r = a("Download resume", DATA.resumePdf, "btn primar
 DATA.links.forEach((l) => cta.append(a(l.label, l.url, "btn")));
 const termBtn = h("button", "btn", "Terminal ", h("kbd", "", "\u2318K")); termBtn.type = "button";
 cta.append(termBtn);
-main.append(h("div", "hero", h("p", "hello", DATA.greeting), h("h1", "", DATA.headline), h("p", "intro", DATA.intro), cta));
+main.append(h("div", "hero", h("p", "hello", DATA.greeting), h("h1", "", rich(DATA.headline)), h("p", "intro", DATA.intro), cta));
+
+/* Stats */
+if (DATA.stats && DATA.stats.length) main.append(h("div", "stats", DATA.stats.map((x) => {
+  const b = h("b", "", (x.prefix || "") + x.value + (x.suffix || "")); b.dataset.to = x.value; b.dataset.pre = x.prefix || ""; b.dataset.suf = x.suffix || "";
+  return h("div", "stat", b, h("span", "", x.label));
+})));
 
 /* Experience */
 if (DATA.experience.length) add("experience", "Experience", DATA.experience.map((j) => {
   const logo = j.logo ? Object.assign(h("img", "logo"), { src: j.logo, alt: "" }) : h("div", "logo", j.company[0]);
   const body = h("div", "job-body", j.summary && h("p", "", j.summary),
-    j.points && j.points.length ? h("ul", "", j.points.map((p) => h("li", "", p))) : null,
+    j.points && j.points.length ? h("ul", "", j.points.map((p) => h("li", "", emph(p)))) : null,
     j.link ? a("Know more", j.link) : null);
   return h("details", "job", h("summary", "", h("span", "period", j.period),
     h("div", "who", logo, h("div", "", h("strong", "", j.company), h("span", "", [j.role, j.location].filter(Boolean).join(", "))))), body);
@@ -153,7 +169,7 @@ if (DATA.experience.length) add("experience", "Experience", DATA.experience.map(
 
 /* Selected work */
 if (DATA.projects.length) add("work", "Selected work", h("div", "cards", DATA.projects.map((p) =>
-  h("div", "card", h("h3", "", p.name), h("p", "", p.description),
+  h("div", "card", h("h3", "", p.name), h("p", "", emph(p.description)),
     h("div", "tags", p.tech.map((t) => h("span", "tag", t))), p.link ? a("View", p.link) : null))));
 
 /* Highlights */
@@ -219,3 +235,51 @@ const nav = h("nav", "");
 [["experience", "Experience"], ["highlights", "Highlights"], ["about", "About"], ["terminal", "Terminal"], ["contact", "Contact"]]
   .filter(([id]) => secs.some((s) => s.id === id)).forEach(([id, l]) => nav.append(a(l, "#" + id)));
 bar.append(brand, nav, a("Connect with me", "#contact", "btn primary"));
+
+
+/* ---------------- Animations ---------------- */
+const topEl = document.querySelector(".top");
+const progress = h("div", "progress"); document.body.prepend(progress);
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    topEl.classList.toggle("scrolled", scrollY > 10);
+    ticking = false;
+  });
+}, { passive: true });
+
+/* Nav highlight */
+const navLinks = [...document.querySelectorAll(".bar nav a")];
+const spy = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-35% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach((x) => spy.observe(x));
+
+/* Scroll reveal */
+const targets = document.querySelectorAll(".stat, .sh, details.job, .card, .hl h3, .hl li, .about > *, .skill, .edu, .term, .contact > *");
+const kidIndex = new Map();
+targets.forEach((t) => { const i = [...t.parentElement.children].indexOf(t); t.classList.add("reveal"); t.style.setProperty("--d", Math.min(i, 5) * 80 + "ms"); });
+const reveal = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const t = e.target; t.classList.add("in"); reveal.unobserve(t);
+  setTimeout(() => { t.classList.remove("reveal", "in"); t.style.removeProperty("--d"); }, 1300);
+}), { threshold: 0.12 });
+targets.forEach((t) => reveal.observe(t));
+
+/* Count-up numbers */
+const count = (b) => {
+  const to = +b.dataset.to, pre = b.dataset.pre, suf = b.dataset.suf;
+  if (still) return;
+  const t0 = performance.now(), dur = 1400;
+  const step = (now) => {
+    const k = Math.min((now - t0) / dur, 1), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+    b.textContent = pre + v + suf;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  b.textContent = pre + "0" + suf; requestAnimationFrame(step);
+};
+const counter = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { count(e.target); counter.unobserve(e.target); } }), { threshold: 0.6 });
+document.querySelectorAll(".stat b").forEach((b) => counter.observe(b));
