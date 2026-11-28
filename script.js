@@ -4,49 +4,113 @@
    To hide a section, make its list empty, e.g. projects: [].
    ============================================================ */
 const DATA = {
-  name: "Your Name",
-  initials: "YN",
-  greeting: "Hi, I am Your Name!",
-  headline: "One sentence on what you do and the impact you create.",
-  intro: "Two sentences: your current role, past companies, and what drives you.",
-  email: "you@example.com",
+  pageTitle: "Tanmay Gaba | Assistant Product Manager",
+  name: "Tanmay Gaba",
+  initials: "TG",
+  greeting: "Hi, I am Tanmay!",
+  headline: "I build automation and data-led journeys that cut turnaround time in health insurance.",
+  intro: "Assistant Product Manager at Policybazaar, working on bots, OCR and app journeys for policy servicing. Before this, analytics at Spinny and OYO. I like work where a number moves and a customer feels it.",
+  email: "tanmaygaba0024@gmail.com",
   resumePdf: "resume.pdf",
   links: [
-    { label: "LinkedIn", url: "https://linkedin.com/in/your-id" }
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/tanmay-gaba" }
   ],
   experience: [
     {
-      period: "2023 to now", company: "Company Name", role: "Senior Product Manager",
-      location: "City", logo: "",            // logo example: "img/company.png"
-      summary: "One or two lines on the scope of the role.",
-      points: ["Achievement with a number.", "Product you launched.", "Team or stakeholder impact."],
+      period: "Mar 2026 to now", company: "Policybazaar", role: "Assistant Product Manager",
+      location: "", logo: "",
+      summary: "Owning automation and digital journeys for health insurance servicing, from endorsements to annual health check-ups.",
+      points: [
+        "Implemented outbound BOT calling for annual health check-up (AHC), handling 30% of DoD closures.",
+        "Deployed an OCR auto-verification system reaching 47% automation and cutting processing TAT by 1 day.",
+        "Reduced resolution TAT by 3 days through process optimization and automation across endorsement workflows.",
+        "Built an NLP-powered WhatsApp bot processing 5% of total endorsements, reducing manual touchpoints.",
+        "Integrated multi-insurer payment collection, reducing TAT by 1.5 days and centralizing payments at the PB endpoint.",
+        "Launched the AHC journey on the PB App, covering 70% of booked appointments and reducing agent-dependent transactions.",
+        "Established an end-to-end data accuracy pipeline with insurer Care, ensuring 100% data integrity across health policies.",
+        "Built an automated resolution system converting a 3-day TAT to same-day for email requests, impacting 3% of volume."
+      ],
       link: ""
     },
     {
-      period: "2020 to 2023", company: "Earlier Company", role: "Product Manager",
-      location: "City", logo: "",
-      summary: "What you owned and delivered.",
-      points: ["Key achievement.", "Another achievement."], link: ""
+      period: "Apr 2025 to Mar 2026", company: "Policybazaar", role: "Team Lead",
+      location: "", logo: "",
+      summary: "Led a team of 2 analysts on customer experience analytics, and drove retention and refund improvements.",
+      points: [
+        "Led the new product flow for the Retention-Refunds process, reducing TAT by 2 days.",
+        "Increased retention APE by 10 lakhs month over month through targeted interventions and process improvements.",
+        "Started a progressive retention initiative that improved agent productivity through data-driven strategies.",
+        "Made Instant Refunds live for insurer Care for pre-issuance, cutting TAT from 4 days to same day."
+      ],
+      link: ""
+    },
+    {
+      period: "Mar 2024 to Mar 2025", company: "Policybazaar", role: "Senior Business Analyst",
+      location: "", logo: "",
+      summary: "Improved call flows, data quality and cross-sell visibility.",
+      points: [
+        "Reduced customer hold time from an average of 5 minutes to 2 minutes through call flow optimization.",
+        "Increased verification before data push by 10%, ensuring data accuracy and reducing downstream errors.",
+        "Spearheaded the cross-sell process by establishing complete metrics visibility, generating \u20B95 crore of business.",
+        "Reduced ticket turnaround time (TAT) by 1.5 days and improved customer satisfaction (CSAT) by 3%."
+      ],
+      link: ""
+    },
+    {
+      period: "Jan 2023 to Mar 2024", company: "Spinny", role: "Senior Business Analyst",
+      location: "", logo: "",
+      summary: "Managed a team of 3 data analysts supporting the Refurbishment and Pre/Post-Sales divisions.",
+      points: [
+        "Saved approximately \u20B962 lakh by reducing refurbishment turnaround time by 2.3 days.",
+        "Lowered system noise by 34.5% through improved pre-post inventory visibility and SOP adherence.",
+        "Led a project that reduced repair overlaps in Refurb and post-sales by 10%.",
+        "Elevated Door Step Inspection (DSI) by 6% and cut first-call time by 75%, with 12.5% MoM improvement."
+      ],
+      link: ""
+    },
+    {
+      period: "Jun 2022 to Jan 2023", company: "OYO Rooms", role: "Business Analyst",
+      location: "", logo: "",
+      summary: "Worked on growth and conversion across OYO and its subsidiary business, BELVILLA.",
+      points: [
+        "Initiated technical advancements on the sister website, increasing impression share by 14% and PDP share by 18%.",
+        "Landed a 75% increase in revenue and a 46% increase in conversion rate by launching new initiatives.",
+        "Increased conversion rate of subsidiary business BELVILLA by 22% through targeted optimizations."
+      ],
+      link: ""
     }
   ],
   projects: [
-    { name: "Product or case study", description: "Problem, what you did, result.", tech: ["Strategy", "Analytics"], link: "" }
+    { name: "OCR auto-verification", description: "Automated document verification for health policy servicing, reaching 47% automation and cutting processing TAT by 1 day.", tech: ["OCR", "Automation"], link: "" },
+    { name: "WhatsApp endorsement bot", description: "An NLP-powered bot that processes 5% of total endorsements and reduces manual touchpoints.", tech: ["NLP", "WhatsApp"], link: "" },
+    { name: "Annual health check-up journey", description: "Outbound BOT calling handling 30% of DoD closures, plus an AHC journey on the PB App covering 70% of booked appointments.", tech: ["Voice bot", "App journey"], link: "" },
+    { name: "Instant Refunds", description: "Made Instant Refunds live for insurer Care for pre-issuance, cutting refund TAT from 4 days to same day.", tech: ["Payments", "Retention"], link: "" }
   ],
   highlights: [
-    { group: "Awards and recognition", items: [{ title: "Award name", text: "Why you got it.", url: "" }] },
-    { group: "Certifications", items: [{ title: "Certification name", text: "Issuer, year", url: "" }] }
+    { group: "Awards and recognition", items: [
+      { title: "Pinnacle, Star Performer and Rising Star awards", text: "Policybazaar, for exceptional performance in 2024-2025", url: "" },
+      { title: "Bronze Trophy, PB Football tournament", text: "September 2026", url: "" },
+      { title: "3rd place, Chess tournament", text: "Policybazaar", url: "" }
+    ] },
+    { group: "Leadership", items: [
+      { title: "Team Lead, Policybazaar (Apr 2025 to Mar 2026)", text: "Directed a team of 2 analysts on customer experience analytics, optimizing journey touchpoints with data insights.", url: "" },
+      { title: "Team Lead, Spinny (Jan 2023 to Mar 2024)", text: "Managed 3 data analysts across Refurbishment and Pre/Post-Sales, delivering end-to-end analytics and conversion tracking.", url: "" }
+    ] }
   ],
   about: [
-    "I am a *product manager* in *City*, building *what you build*. Add your story here.",
-    "Before this I worked at *Company* on *something specific*.",
-    "Outside work: hobbies, mentoring, writing."
+    "I am an *Assistant Product Manager* at *Policybazaar*, working on *health insurance servicing*: bots, OCR and app journeys that cut turnaround time for customers and agents.",
+    "I joined Policybazaar in March 2024 as a Senior Business Analyst, moved into a Team Lead role in April 2025, and became an Assistant Product Manager in March 2026. Before that I worked at *Spinny* and *OYO*, where analytics projects saved about \u20B962 lakh and lifted revenue and conversion.",
+    "I studied *Production and Industrial Engineering* at *NIT Kurukshetra*. Outside work, I play in football and chess tournaments at Policybazaar."
   ],
-  focus: ["Product strategy", "Growth", "Mentoring"],
-  facts: [["Based in", "City, Country"], ["Currently", "Company, role"], ["Previously", "Company A, Company B"], ["Focus", "Your focus area"], ["Open to", "Speaking, mentoring"]],
-  skills: { "Product": ["Roadmapping", "Discovery"], "Tools": ["Jira", "SQL"], "Leadership": ["Stakeholder management"] },
-  education: [{ degree: "Degree Name", school: "University", period: "2014 to 2018", details: "" }],
+  focus: ["Product management", "Automation", "Analytics", "Health insurance"],
+  facts: [["Currently", "Policybazaar, Assistant PM"], ["Previously", "Spinny, OYO Rooms"], ["Education", "NIT Kurukshetra, 2022"], ["Focus", "Servicing automation"]],
+  skills: {
+    "Data and analytics": ["Python", "SQL", "Google BigQuery", "QuickSight", "Power BI", "MS Excel"],
+    "Product and delivery tools": ["JIRA", "Jenkins", "Bitbucket"]
+  },
+  education: [{ degree: "B.Tech, Production and Industrial Engineering", school: "NIT Kurukshetra", period: "2018 to 2022", details: "Grade: 9.01" }],
   contactIntro: "My inbox is open. Say hello.",
-  contactTopics: ["Product conversations", "Career moves", "Collaboration"]
+  contactTopics: ["Product and automation conversations", "Career opportunities", "Collaboration"]
 };
 
 /* ---------------- Rendering (no need to edit below) ---------------- */
@@ -64,7 +128,7 @@ const a = (label, url, cls) => {
 const rich = (t) => t.split(/\*(.+?)\*/g).map((s, i) => (i % 2 ? h("em", "", s) : s));
 const plain = (t) => t.replace(/\*/g, "");
 
-document.title = DATA.name;
+document.title = DATA.pageTitle || DATA.name;
 const main = document.getElementById("main");
 const secs = [];
 const add = (id, title, body, cls) => secs.push({ id, title, body, cls });
@@ -84,7 +148,7 @@ if (DATA.experience.length) add("experience", "Experience", DATA.experience.map(
     j.points && j.points.length ? h("ul", "", j.points.map((p) => h("li", "", p))) : null,
     j.link ? a("Know more", j.link) : null);
   return h("details", "job", h("summary", "", h("span", "period", j.period),
-    h("div", "who", logo, h("div", "", h("strong", "", j.company), h("span", "", j.role + ", " + j.location)))), body);
+    h("div", "who", logo, h("div", "", h("strong", "", j.company), h("span", "", [j.role, j.location].filter(Boolean).join(", "))))), body);
 }));
 
 /* Selected work */
