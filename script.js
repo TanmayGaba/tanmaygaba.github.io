@@ -77,10 +77,10 @@ const DATA = {
     {
       period: "Jun 2022 to Jan 2023", company: "OYO Rooms", role: "Business Analyst",
       location: "", logo: "",
-      summary: "Worked on growth and conversion across OYO and its subsidiary business, BELVILLA.",
+      summary: "Worked on growth and conversion across OYO and its subsidiary businesses (BELVILLA, traum-ferienwohnungen)",
       points: [
-        "Initiated technical advancements on the sister website, increasing impression share by 14% and PDP share by 18%.",
-        "Landed a 75% increase in revenue and a 46% increase in conversion rate by launching new initiatives.",
+        "Initiated redirection advancements on the sister website, increasing impression share by 14% and PDP share by 18%.",
+        "Landed a 75% increase in revenue and a 46% increase in conversion rate by launching Pets eligibility feature.",
         "Increased conversion rate of subsidiary business BELVILLA by 22% through targeted optimizations."
       ],
       link: ""
@@ -89,7 +89,7 @@ const DATA = {
   projects: [
     { name: "OCR auto-verification", description: "Automated document verification for health policy servicing, reaching 47% automation and cutting processing TAT by 1 day.", tech: ["OCR", "Automation"], link: "" },
     { name: "WhatsApp endorsement bot", description: "An NLP-powered bot that processes 5% of total endorsements and reduces manual touchpoints.", tech: ["NLP", "WhatsApp"], link: "" },
-    { name: "Annual health check-up journey", description: "Outbound BOT calling handling 30% of DoD closures, plus an AHC journey on the PB App covering 70% of booked appointments.", tech: ["Voice bot", "App journey"], link: "" },
+    { name: "Annual health check-up (AHC) journey", description: "Outbound BOT calling handling 30% of DoD closures, plus an AHC journey on the PB App covering 70% of booked appointments.", tech: ["Voice bot", "App journey"], link: "" },
     { name: "Instant Refunds", description: "Made Instant Refunds live for insurer Care for pre-issuance, cutting refund TAT from 4 days to same day.", tech: ["Payments", "Retention"], link: "" }
   ],
   highlights: [
