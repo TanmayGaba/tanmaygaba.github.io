@@ -25,14 +25,15 @@ const DATA = {
     {
       period: "Mar 2026 to now", company: "Policybazaar", role: "Assistant Product Manager",
       location: "", logo: "",
-      summary: "Owning automation and digital journeys for health insurance servicing, from endorsements to annual health check-ups.",
+      summary: "Leading 3 analysts and 2 product leads to drive CX analytics and optimize omnichannel journeys across RM, Endorsements and AHC.",
       points: [
-        "Implemented outbound BOT calling for annual health check-up (AHC), handling 30% of DoD closures.",
+        "Implemented outbound BOT calling for Annual Health Check-Up (AHC), handling 46% of DoD closures.",
+        "Built an outbound voice bot for endorsement document collection, reallocating 25 RMs to core LOBs.",
         "Deployed an OCR auto-verification system reaching 47% automation and cutting processing TAT by 1 day.",
         "Reduced resolution TAT by 3 days through process optimization and automation across endorsement workflows.",
         "Built an NLP-powered WhatsApp bot processing 5% of total endorsements, reducing manual touchpoints.",
         "Integrated multi-insurer payment collection, reducing TAT by 1.5 days and centralizing payments at the PB endpoint.",
-        "Launched the AHC journey on the PB App, covering 70% of booked appointments and reducing agent-dependent transactions.",
+        "Launched the AHC journey on the PB App, covering 70% of total booked appointments and reducing agent dependency.",
         "Established an end-to-end data accuracy pipeline with insurer Care, ensuring 100% data integrity across health policies.",
         "Built an automated resolution system converting a 3-day TAT to same-day for email requests, impacting 3% of volume."
       ],
@@ -41,7 +42,7 @@ const DATA = {
     {
       period: "Apr 2025 to Mar 2026", company: "Policybazaar", role: "Team Lead",
       location: "", logo: "",
-      summary: "Led a team of 2 analysts on customer experience analytics, and drove retention and refund improvements.",
+      summary: "Drove CX analytics and omnichannel journey optimization, along with retention and refund improvements.",
       points: [
         "Led the new product flow for the Retention-Refunds process, reducing TAT by 2 days.",
         "Increased retention APE by 10 lakhs month over month through targeted interventions and process improvements.",
@@ -65,11 +66,11 @@ const DATA = {
     {
       period: "Jan 2023 to Mar 2024", company: "Spinny", role: "Senior Business Analyst",
       location: "", logo: "",
-      summary: "Managed a team of 3 data analysts supporting the Refurbishment and Pre/Post-Sales divisions.",
+      summary: "Managed a team of 3 data analysts supporting the Refurbishment and Pre/Post-Sales divisions, delivering end-to-end analytical solutions and conversion tracking.",
       points: [
         "Saved approximately \u20B962 lakh by reducing refurbishment turnaround time by 2.3 days.",
         "Lowered system noise by 34.5% through improved pre-post inventory visibility and SOP adherence.",
-        "Led a project that reduced repair overlaps in Refurb and post-sales by 10%.",
+        "Led a project that reduced repair overlaps in Refurb and post-sales by 10%, improving operational efficiency.",
         "Elevated Door Step Inspection (DSI) by 6% and cut first-call time by 75%, with 12.5% MoM improvement."
       ],
       link: ""
@@ -77,10 +78,10 @@ const DATA = {
     {
       period: "Jun 2022 to Jan 2023", company: "OYO Rooms", role: "Business Analyst",
       location: "", logo: "",
-      summary: "Worked on growth and conversion across OYO and its subsidiary businesses (BELVILLA, traum-ferienwohnungen)",
+      summary: "Worked on growth and conversion across OYO and its subsidiary business, BELVILLA.",
       points: [
         "Initiated redirection advancements on the sister website, increasing impression share by 14% and PDP share by 18%.",
-        "Landed a 75% increase in revenue and a 46% increase in conversion rate by launching Pets eligibility feature.",
+        "Landed a 75% increase in revenue and a 46% increase in conversion rate by launching the Pets eligibility feature.",
         "Increased conversion rate of subsidiary business BELVILLA by 22% through targeted optimizations."
       ],
       link: ""
@@ -88,31 +89,32 @@ const DATA = {
   ],
   projects: [
     { name: "OCR auto-verification", description: "Automated document verification for health policy servicing, reaching 47% automation and cutting processing TAT by 1 day.", tech: ["OCR", "Automation"], link: "" },
+    { name: "Endorsement voice bot", description: "An outbound voice bot for endorsement document collection, reallocating 25 RMs to core LOBs.", tech: ["Voice bot", "Endorsements"], link: "" },
     { name: "WhatsApp endorsement bot", description: "An NLP-powered bot that processes 5% of total endorsements and reduces manual touchpoints.", tech: ["NLP", "WhatsApp"], link: "" },
-    { name: "Annual health check-up (AHC) journey", description: "Outbound BOT calling handling 30% of DoD closures, plus an AHC journey on the PB App covering 70% of booked appointments.", tech: ["Voice bot", "App journey"], link: "" },
+    { name: "Annual health check-up journey", description: "Outbound BOT calling handling 46% of DoD closures, plus an AHC journey on the PB App covering 70% of booked appointments.", tech: ["Voice bot", "App journey"], link: "" },
     { name: "Instant Refunds", description: "Made Instant Refunds live for insurer Care for pre-issuance, cutting refund TAT from 4 days to same day.", tech: ["Payments", "Retention"], link: "" }
   ],
   highlights: [
     { group: "Awards and recognition", items: [
       { title: "Pinnacle, Star Performer and Rising Star awards", text: "Policybazaar, for exceptional performance in 2024-2025", url: "" },
-      { title: "Bronze Trophy, PB Football tournament", text: "September 2026", url: "" },
-      { title: "3rd place, Chess tournament", text: "Policybazaar", url: "" }
+      { title: "Bronze Trophy, PB Football tournament", text: "September 2026", url: "" }
     ] },
     { group: "Leadership", items: [
-      { title: "Team Lead, Policybazaar (Apr 2025 to Mar 2026)", text: "Directed a team of 2 analysts on customer experience analytics, optimizing journey touchpoints with data insights.", url: "" },
-      { title: "Team Lead, Spinny (Jan 2023 to Mar 2024)", text: "Managed 3 data analysts across Refurbishment and Pre/Post-Sales, delivering end-to-end analytics and conversion tracking.", url: "" }
+      { title: "Team Lead and Assistant Product Manager, Policybazaar (Apr 2025 to now)", text: "Leading 3 analysts and 2 product leads to drive CX analytics and optimize omnichannel journeys across RM, Endorsements and AHC.", url: "" },
+      { title: "Senior Business Analyst, Spinny (Jan 2023 to Mar 2024)", text: "Managed 3 data analysts across Refurbishment and Pre/Post-Sales, delivering end-to-end analytics and conversion tracking.", url: "" }
     ] }
   ],
   about: [
     "I am an *Assistant Product Manager* at *Policybazaar*, working on *health insurance servicing*: bots, OCR and app journeys that cut turnaround time for customers and agents.",
-    "I joined Policybazaar in March 2024 as a Senior Business Analyst, moved into a Team Lead role in April 2025, and became an Assistant Product Manager in March 2026. Before that I worked at *Spinny* and *OYO*, where analytics projects saved about \u20B962 lakh and lifted revenue and conversion.",
-    "I studied *Production and Industrial Engineering* at *NIT Kurukshetra*. Outside work, I play in football and chess tournaments at Policybazaar."
+    "I joined Policybazaar in March 2024 as a Senior Business Analyst, moved into a Team Lead role in April 2025, and became an Assistant Product Manager in March 2026. I now lead 3 analysts and 2 product leads across RM, Endorsements and AHC. Before that I worked at *Spinny* and *OYO*, where analytics projects saved about \u20B962 lakh and lifted revenue and conversion.",
+    "I studied *Production and Industrial Engineering* at *NIT Kurukshetra*. Outside work, I play football and won a bronze trophy in the Policybazaar tournament."
   ],
   focus: ["Product management", "Automation", "Analytics", "Health insurance"],
   facts: [["Currently", "Policybazaar, Assistant PM"], ["Previously", "Spinny, OYO Rooms"], ["Education", "NIT Kurukshetra, 2022"], ["Focus", "Servicing automation"]],
   skills: {
-    "Data and analytics": ["Python", "SQL", "Google BigQuery", "QuickSight", "Power BI", "MS Excel"],
-    "Product and delivery tools": ["JIRA", "Jenkins", "Bitbucket"]
+    "Data and BI": ["Python", "SQL", "Google BigQuery", "Power BI", "Amazon QuickSight", "MS Excel"],
+    "Tools and engineering": ["Jira", "Postman", "Bitbucket", "Jenkins"],
+    "Product management": ["Product Discovery", "PRDs and User Stories", "Roadmap Prioritization (RICE/MoSCoW)", "A/B Testing", "Agile/Scrum"]
   },
   education: [{ degree: "B.Tech, Production and Industrial Engineering", school: "NIT Kurukshetra", period: "2018 to 2022", details: "Grade: 9.01" }],
   contactIntro: "My inbox is open. Say hello.",
@@ -134,7 +136,7 @@ const a = (label, url, cls) => {
 const rich = (t) => t.split(/\*(.+?)\*/g).map((s, i) => (i % 2 ? h("em", "", s) : s));
 const plain = (t) => t.replace(/\*/g, "");
 /* Make numbers stand out */
-const emph = (t) => String(t).split(/(\u20B9\d[\d.,]*(?: (?:crore|lakh)s?)?|\d[\d.,]*(?:%| lakhs?| crore| days?| minutes?))/gi).map((x, i) => (i % 2 ? h("strong", "num", x) : x));
+const emph = (t) => String(t).split(/(\u20B9\d[\d.,]*(?: (?:crore|lakh)s?)?|\d[\d.,]*(?:%| lakhs?| crore| days?| minutes?| RMs))/gi).map((x, i) => (i % 2 ? h("strong", "num", x) : x));
 document.documentElement.classList.add("js");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
