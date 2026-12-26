@@ -68,6 +68,48 @@
     else location.href = 'mailto:tanmaygaba0024@gmail.com';
   });
 
+  /* ---- zero to one: case tabs + flip card ---- */
+  var CASES = {
+    refunds: ['4 days', 'refund turnaround for insurer Care at pre-issuance', 'Same day', 'Instant Refunds live for Care at pre-issuance', 'Team Lead \u00b7 Policybazaar', '#exp-tl'],
+    ocr: ['0%', 'of endorsement documents verified automatically', '47%', 'verified by OCR automatically, with processing TAT down 1 day', 'Associate Product Manager \u00b7 Policybazaar', '#work-ocr'],
+    voice: ['Manual', 'RMs collected endorsement documents themselves', '25 RMs', 'moved to core lines of business by an outbound voice bot', 'Associate Product Manager \u00b7 Policybazaar', '#work-voice'],
+    email: ['3 days', 'to resolve customer email requests', 'Same day', 'automated resolution for 3% of request volume', 'Associate Product Manager \u00b7 Policybazaar', '#work-email'],
+    ahc: ['Agent-led', 'health check-up bookings depended on agents', '70%', 'of booked appointments now go through the PB App journey', 'Associate Product Manager \u00b7 Policybazaar', '#work-ahc']
+  };
+  var flip = $('#flip'), wrap = $('.case-wrap'), flipTimer = 0;
+  function setFlip(one) { flip.classList.toggle('is-one', one); flip.setAttribute('aria-pressed', String(one)); }
+  function showCase(key, animate) {
+    var c = CASES[key]; if (!c) return;
+    $$('.ctab').forEach(function (t) { var on = t.dataset.case === key; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); });
+    $('#c0big').textContent = c[0]; $('#c0txt').textContent = c[1];
+    $('#c1big').textContent = c[2]; $('#c1txt').textContent = c[3];
+    $('#cRole').textContent = c[4]; $('#cLink').setAttribute('href', c[5]);
+    setFlip(false);
+    if (animate && !reduced) { wrap.classList.remove('swap'); void wrap.offsetWidth; wrap.classList.add('swap'); }
+    clearTimeout(flipTimer); flipTimer = setTimeout(function () { setFlip(true); }, reduced ? 0 : 900);
+  }
+  if (flip) {
+    $$('.ctab').forEach(function (t) { t.addEventListener('click', function () { showCase(t.dataset.case, true); }); });
+    flip.addEventListener('click', function () { clearTimeout(flipTimer); setFlip(!flip.classList.contains('is-one')); });
+  }
+
+  /* ---- zero to one: dial follows the step in the middle of the screen ---- */
+  var steps = $$('#ztoSteps .step'), dial = $('.dial'), dialNum = $('#dialNum'), dialLbl = $('#dialLbl'), dialFg = $('#dialFg'), curStep = -1;
+  function updateSteps() {
+    if (!steps.length) return;
+    var idx = 0;
+    steps.forEach(function (st, i) { if (st.getBoundingClientRect().top < innerHeight * 0.55) idx = i; });
+    if (idx === curStep) return;
+    curStep = idx;
+    steps.forEach(function (st, i) { st.classList.toggle('on', i === idx); st.classList.toggle('past', i < idx); });
+    var v = parseFloat(steps[idx].dataset.v);
+    dialNum.textContent = v.toFixed(1);
+    dialLbl.textContent = steps[idx].dataset.l;
+    dialFg.style.setProperty('--off', String(100 - v * 100));
+    dial.classList.toggle('done', v === 1);
+    if (!reduced) { dial.classList.remove('bump'); void dial.offsetWidth; dial.classList.add('bump'); }
+  }
+
   /* ---- scroll-linked bits: progress bar, header, back-to-top, timeline line, active nav ---- */
   var bar = $('#progress'), top = $('#topbar'), totop = $('#totop'), tl = $('#timeline'), story = $('#story');
   var navLinks = $$('#nav a[href^="#"]');
@@ -86,12 +128,14 @@
     var cur = null;
     navLinks.forEach(function (a) { var s = doc.getElementById(a.getAttribute('href').slice(1)); if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = a; });
     navLinks.forEach(function (a) { a.classList.toggle('active', a === cur); });
+    updateSteps();
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   if (reduced || !('IntersectionObserver' in window)) {
     $$('.mini').forEach(function (m) { m.classList.add('in'); });
+    if (flip) setFlip(true);
     return;
   }
 
@@ -103,6 +147,12 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach(function (el) { rio.observe(el); });
+
+  /* ---- flip the first case card when it scrolls into view ---- */
+  if (flip) new IntersectionObserver(function (es, o) {
+    if (!es[0].isIntersecting) return;
+    o.disconnect(); clearTimeout(flipTimer); flipTimer = setTimeout(function () { setFlip(true); }, 700);
+  }, { threshold: 0.6 }).observe(flip);
 
   /* ---- the mini stack at the bottom drops in, then slowly turns ---- */
   var mini = $('#mini');
