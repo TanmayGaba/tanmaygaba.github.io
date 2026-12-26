@@ -5,44 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tanmay Gaba | Associate Product Manager</title>
   <meta name="description" content="Tanmay Gaba, Associate Product Manager at Policybazaar. From business analyst to product manager: bots, OCR and app journeys in health insurance.">
-  <meta name="theme-color" content="#0b0d17">
+  <meta name="theme-color" content="#faf6f0">
   <meta property="og:title" content="Tanmay Gaba | Associate Product Manager">
   <meta property="og:description" content="From reading the numbers to shipping the product.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8553a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ETG%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');</script>
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip the animation</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="top">
+  <header class="top" id="topbar">
     <div class="bar">
-      <a class="brand" href="#top"><span class="mark">TG</span><span>Tanmay Gaba</span></a>
-      <nav aria-label="Sections">
+      <a class="brand" href="#top" aria-label="Tanmay Gaba, back to top"><span class="mark">TG</span><span>Tanmay Gaba</span></a>
+      <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Sections">
+        <a href="#ch-data">Story</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
+        <a class="nav-cta" href="resume.pdf" download>Resume</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== 3D story: layers fall into place as you scroll ===== -->
+  <!-- ===== 3D story: layers fall into place as you scroll. Click any layer to jump to it. ===== -->
   <section class="story" id="story" aria-label="From business analyst to product manager">
-    <div class="stage" aria-hidden="true">
-      <canvas id="scene"></canvas>
+    <div class="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
       <div class="hud">
-        <span class="hud-l">Business Analyst</span>
-        <span class="hud-track"><span class="hud-fill" id="hudFill"></span></span>
-        <span class="hud-r">Product Manager</span>
-        <span class="hud-step mono" id="hudStep">00 / raw data</span>
+        <a class="hud-l" href="#ch-data">Business Analyst</a>
+        <span class="hud-track" aria-hidden="true"><span class="hud-fill" id="hudFill"></span></span>
+        <a class="hud-r" href="#ch-product">Product Manager</a>
+        <span class="hud-step mono" id="hudStep" aria-hidden="true">00 / raw data</span>
       </div>
+      <p class="tip mono" id="tip" aria-hidden="true">Tip: click a layer to jump to it</p>
     </div>
 
     <div class="chapters">
-      <article class="chapter hero" id="top" data-step="00 / raw data">
+      <article class="chapter hero" id="top">
         <p class="eyebrow mono">Associate Product Manager &middot; Policybazaar</p>
         <h1>From reading the numbers to <em>shipping the product</em>.</h1>
         <p class="lede">I started as the analyst who explained why a metric moved. Now I build the bots, OCR and app journeys that move it. Scroll, and watch each layer of that career drop into place.</p>
@@ -51,65 +58,65 @@
           <a class="btn" href="https://www.linkedin.com/in/tanmay-gaba" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="btn" href="mailto:tanmaygaba0024@gmail.com">Email</a>
         </div>
-        <p class="hint mono">Scroll &darr;</p>
+        <a class="hint mono" href="#ch-data">Scroll &darr;</a>
       </article>
 
-      <article class="chapter" data-step="01 / data">
+      <article class="chapter" id="ch-data">
         <p class="kicker mono">01 &mdash; Data</p>
         <h2>Business Analyst, OYO Rooms</h2>
         <p class="when mono">Jun 2022 &ndash; Jan 2023</p>
         <p>Every product starts as scattered data. At OYO I pulled it into one base layer and found what actually moved conversion.</p>
         <ul class="facts">
-          <li><b>75%</b> revenue increase from launching the Pets eligibility feature</li>
-          <li><b>46%</b> higher conversion from the same launch</li>
-          <li><b>22%</b> conversion lift for subsidiary business BELVILLA</li>
+          <li><a href="#exp-oyo"><b>75%</b> revenue increase from launching the Pets eligibility feature</a></li>
+          <li><a href="#exp-oyo"><b>46%</b> higher conversion from the same launch</a></li>
+          <li><a href="#exp-oyo"><b>22%</b> conversion lift for subsidiary business BELVILLA</a></li>
         </ul>
       </article>
 
-      <article class="chapter" data-step="02 / insights">
+      <article class="chapter" id="ch-insights">
         <p class="kicker mono">02 &mdash; Insights</p>
         <h2>Senior Business Analyst, Spinny and Policybazaar</h2>
         <p class="when mono">Jan 2023 &ndash; Mar 2025</p>
         <p>Insights stand on the data. I led a team of 3 analysts at Spinny, then built the metrics that Policybazaar's cross-sell ran on.</p>
         <ul class="facts">
-          <li><b>&#8377;62 lakh</b> saved by cutting refurbishment TAT by 2.3 days</li>
-          <li><b>&#8377;5 crore</b> of cross-sell business from full metrics visibility</li>
-          <li><b>5 min &rarr; 2 min</b> average customer hold time</li>
+          <li><a href="#exp-spinny"><b>&#8377;62 lakh</b> saved by cutting refurbishment TAT by 2.3 days</a></li>
+          <li><a href="#exp-pb-sba"><b>&#8377;5 crore</b> of cross-sell business from full metrics visibility</a></li>
+          <li><a href="#exp-pb-sba"><b>5 min &rarr; 2 min</b> average customer hold time</a></li>
         </ul>
       </article>
 
-      <article class="chapter" data-step="03 / process">
+      <article class="chapter" id="ch-process">
         <p class="kicker mono">03 &mdash; Process</p>
         <h2>Team Lead, Policybazaar</h2>
         <p class="when mono">Apr 2025 &ndash; Mar 2026</p>
         <p>Then the insights turned into process: flows that kept running without me watching every number.</p>
         <ul class="facts">
-          <li><b>4 days &rarr; same day</b> Instant Refunds for insurer Care, pre-issuance</li>
-          <li><b>2 days</b> cut from the Retention-Refunds process</li>
-          <li><b>&#8377;10 lakh</b> more retention APE, month over month</li>
+          <li><a href="#exp-tl"><b>4 days &rarr; same day</b> Instant Refunds for insurer Care, pre-issuance</a></li>
+          <li><a href="#exp-tl"><b>2 days</b> cut from the Retention-Refunds process</a></li>
+          <li><a href="#exp-tl"><b>&#8377;10 lakh</b> more retention APE, month over month</a></li>
         </ul>
       </article>
 
-      <article class="chapter" data-step="04 / product">
+      <article class="chapter" id="ch-product">
         <p class="kicker mono">04 &mdash; Product</p>
         <h2>Associate Product Manager, Policybazaar</h2>
         <p class="when mono">Apr 2026 &ndash; now</p>
         <p>The top layer is the product itself: voice bots, a WhatsApp bot and OCR verification, built on everything underneath. I lead 3 analysts and 2 product leads across RM, Endorsements and AHC.</p>
         <ul class="facts">
-          <li><b>47%</b> of verification automated with OCR, TAT down 1 day</li>
-          <li><b>25 RMs</b> moved to core work by an endorsement voice bot</li>
-          <li><b>70%</b> of health check-up bookings now through the app journey</li>
+          <li><a href="#work-ocr"><b>47%</b> of verification automated with OCR, TAT down 1 day</a></li>
+          <li><a href="#work-voice"><b>25 RMs</b> moved to core work by an endorsement voice bot</a></li>
+          <li><a href="#work-ahc"><b>70%</b> of health check-up bookings now through the app journey</a></li>
         </ul>
       </article>
 
-      <article class="chapter finale" data-step="05 / shipped">
+      <article class="chapter finale" id="ch-shipped">
         <p class="kicker mono">05 &mdash; Shipped</p>
         <h2>Same habit of measuring. New job: deciding what gets built.</h2>
         <div class="counters">
-          <div><b data-to="47" data-suf="%">47%</b><span>verification automated</span></div>
-          <div><b data-to="46" data-suf="%">46%</b><span>DoD closures by bot calling</span></div>
-          <div><b data-to="25" data-suf=" RMs">25 RMs</b><span>moved to core work</span></div>
-          <div><b data-to="5" data-pre="&#8377;" data-suf=" cr">&#8377;5 cr</b><span>cross-sell business</span></div>
+          <a href="#work-ocr"><b data-to="47" data-suf="%">47%</b><span>verification automated</span></a>
+          <a href="#work-ahc"><b data-to="46" data-suf="%">46%</b><span>DoD closures by bot calling</span></a>
+          <a href="#work-voice"><b data-to="25" data-suf=" RMs">25 RMs</b><span>moved to core work</span></a>
+          <a href="#exp-pb-sba"><b data-to="5" data-pre="&#8377;" data-suf=" cr">&#8377;5 cr</b><span>cross-sell business</span></a>
         </div>
         <a class="btn primary" href="#work">See the work &darr;</a>
       </article>
@@ -117,48 +124,69 @@
   </section>
 
   <main>
+    <div class="band" aria-label="Skills">
+      <div class="band-track">
+        <span>Product discovery</span><span>PRDs</span><span>Voice bots</span><span>OCR</span><span>SQL</span><span>BigQuery</span><span>A/B testing</span><span>Roadmaps</span><span>Power BI</span><span>Python</span><span>Agile</span><span>WhatsApp bots</span>
+        <span aria-hidden="true">Product discovery</span><span aria-hidden="true">PRDs</span><span aria-hidden="true">Voice bots</span><span aria-hidden="true">OCR</span><span aria-hidden="true">SQL</span><span aria-hidden="true">BigQuery</span><span aria-hidden="true">A/B testing</span><span aria-hidden="true">Roadmaps</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Python</span><span aria-hidden="true">Agile</span><span aria-hidden="true">WhatsApp bots</span>
+      </div>
+    </div>
+
     <section id="work" class="sec">
-      <h2 class="sec-t"><span class="mono">/01</span> Selected work</h2>
+      <h2 class="sec-t" data-reveal><span class="mono">/01</span> Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects" data-reveal>
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="bots" aria-pressed="false">Bots</button>
+        <button type="button" class="chip" data-filter="automation" aria-pressed="false">Automation</button>
+        <button type="button" class="chip" data-filter="app" aria-pressed="false">App</button>
+        <button type="button" class="chip" data-filter="payments" aria-pressed="false">Payments</button>
+        <button type="button" class="chip" data-filter="cx" aria-pressed="false">CX</button>
+      </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" id="work-ocr" data-tags="automation" data-reveal>
+          <span class="card-n mono">01</span>
           <h3>OCR auto-verification</h3>
           <p>Automatic document checks for health policy servicing. <b>47%</b> automation, processing TAT cut by <b>1 day</b>.</p>
-          <p class="tags"><span>OCR</span><span>Automation</span></p>
+          <p class="tags"><button type="button" data-filter="automation">OCR</button><button type="button" data-filter="automation">Automation</button></p>
         </article>
-        <article class="card">
+        <article class="card" id="work-voice" data-tags="bots" data-reveal>
+          <span class="card-n mono">02</span>
           <h3>Endorsement voice bot</h3>
           <p>An outbound voice bot that collects endorsement documents, freeing <b>25 RMs</b> for core lines of business.</p>
-          <p class="tags"><span>Voice bot</span><span>Endorsements</span></p>
+          <p class="tags"><button type="button" data-filter="bots">Voice bot</button><button type="button" data-filter="automation">Endorsements</button></p>
         </article>
-        <article class="card">
+        <article class="card" id="work-whatsapp" data-tags="bots automation" data-reveal>
+          <span class="card-n mono">03</span>
           <h3>WhatsApp endorsement bot</h3>
           <p>An NLP bot that processes <b>5%</b> of all endorsements with no manual touchpoint.</p>
-          <p class="tags"><span>NLP</span><span>WhatsApp</span></p>
+          <p class="tags"><button type="button" data-filter="bots">NLP</button><button type="button" data-filter="bots">WhatsApp</button></p>
         </article>
-        <article class="card">
+        <article class="card" id="work-ahc" data-tags="bots app" data-reveal>
+          <span class="card-n mono">04</span>
           <h3>Annual health check-up journey</h3>
           <p>Outbound bot calling handles <b>46%</b> of DoD closures, and the PB App journey covers <b>70%</b> of booked appointments.</p>
-          <p class="tags"><span>Voice bot</span><span>App journey</span></p>
+          <p class="tags"><button type="button" data-filter="bots">Voice bot</button><button type="button" data-filter="app">App journey</button></p>
         </article>
-        <article class="card">
+        <article class="card" id="work-payments" data-tags="payments" data-reveal>
+          <span class="card-n mono">05</span>
           <h3>Multi-insurer payment collection</h3>
           <p>Payments from several insurers collected at one Policybazaar endpoint, cutting TAT by <b>1.5 days</b>.</p>
-          <p class="tags"><span>Payments</span><span>Integrations</span></p>
+          <p class="tags"><button type="button" data-filter="payments">Payments</button><button type="button" data-filter="payments">Integrations</button></p>
         </article>
-        <article class="card">
+        <article class="card" id="work-email" data-tags="automation cx" data-reveal>
+          <span class="card-n mono">06</span>
           <h3>Same-day email resolution</h3>
           <p>An automated resolution system that turned a <b>3-day</b> TAT into same day for <b>3%</b> of request volume.</p>
-          <p class="tags"><span>Automation</span><span>CX</span></p>
+          <p class="tags"><button type="button" data-filter="automation">Automation</button><button type="button" data-filter="cx">CX</button></p>
         </article>
       </div>
     </section>
 
     <section id="experience" class="sec">
-      <h2 class="sec-t"><span class="mono">/02</span> Experience</h2>
-      <ol class="timeline">
-        <li>
+      <h2 class="sec-t" data-reveal><span class="mono">/02</span> Experience</h2>
+      <ol class="timeline" id="timeline">
+        <li id="exp-apm" data-reveal>
           <details open>
-            <summary><span class="mono">Apr 2026 &ndash; now</span><strong>Associate Product Manager</strong><span>Policybazaar</span></summary>
+            <summary><span class="mono">Apr 2026 &ndash; now</span><strong>Associate Product Manager</strong><span class="co">Policybazaar</span></summary>
             <ul>
               <li>Outbound bot calling for Annual Health Check-Up, handling 46% of DoD closures.</li>
               <li>Outbound voice bot for endorsement document collection, reallocating 25 RMs to core LOBs.</li>
@@ -172,9 +200,9 @@
             </ul>
           </details>
         </li>
-        <li>
+        <li id="exp-tl" data-reveal>
           <details>
-            <summary><span class="mono">Apr 2025 &ndash; Mar 2026</span><strong>Team Lead</strong><span>Policybazaar</span></summary>
+            <summary><span class="mono">Apr 2025 &ndash; Mar 2026</span><strong>Team Lead</strong><span class="co">Policybazaar</span></summary>
             <ul>
               <li>New product flow for the Retention-Refunds process, TAT down 2 days.</li>
               <li>Retention APE up &#8377;10 lakh month over month.</li>
@@ -183,9 +211,9 @@
             </ul>
           </details>
         </li>
-        <li>
+        <li id="exp-pb-sba" data-reveal>
           <details>
-            <summary><span class="mono">Mar 2024 &ndash; Mar 2025</span><strong>Senior Business Analyst</strong><span>Policybazaar</span></summary>
+            <summary><span class="mono">Mar 2024 &ndash; Mar 2025</span><strong>Senior Business Analyst</strong><span class="co">Policybazaar</span></summary>
             <ul>
               <li>Customer hold time from 5 minutes to 2 minutes through call flow optimization.</li>
               <li>10% more verification before data push, fewer downstream errors.</li>
@@ -194,9 +222,9 @@
             </ul>
           </details>
         </li>
-        <li>
+        <li id="exp-spinny" data-reveal>
           <details>
-            <summary><span class="mono">Jan 2023 &ndash; Mar 2024</span><strong>Senior Business Analyst</strong><span>Spinny</span></summary>
+            <summary><span class="mono">Jan 2023 &ndash; Mar 2024</span><strong>Senior Business Analyst</strong><span class="co">Spinny</span></summary>
             <ul>
               <li>About &#8377;62 lakh saved by cutting refurbishment TAT by 2.3 days.</li>
               <li>System noise down 34.5% through better pre/post inventory visibility and SOP adherence.</li>
@@ -206,9 +234,9 @@
             </ul>
           </details>
         </li>
-        <li>
+        <li id="exp-oyo" data-reveal>
           <details>
-            <summary><span class="mono">Jun 2022 &ndash; Jan 2023</span><strong>Business Analyst</strong><span>OYO Rooms</span></summary>
+            <summary><span class="mono">Jun 2022 &ndash; Jan 2023</span><strong>Business Analyst</strong><span class="co">OYO Rooms</span></summary>
             <ul>
               <li>Redirection on the sister website: impression share up 14%, PDP share up 18%.</li>
               <li>Pets eligibility feature: revenue up 75%, conversion up 46%.</li>
@@ -220,28 +248,42 @@
     </section>
 
     <section id="skills" class="sec">
-      <h2 class="sec-t"><span class="mono">/03</span> Skills and recognition</h2>
+      <h2 class="sec-t" data-reveal><span class="mono">/03</span> Skills and recognition</h2>
       <div class="grid3">
-        <div class="panel"><h3>Product management</h3><p>Product discovery, PRDs and user stories, roadmap prioritization (RICE, MoSCoW), A/B testing, Agile and Scrum</p></div>
-        <div class="panel"><h3>Data and BI</h3><p>Python, SQL, Google BigQuery, Power BI, Amazon QuickSight, MS Excel</p></div>
-        <div class="panel"><h3>Tools</h3><p>Jira, Postman, Bitbucket, Jenkins</p></div>
-        <div class="panel"><h3>Awards</h3><p>Pinnacle, Star Performer and Rising Star awards at Policybazaar, 2024&ndash;25. Bronze trophy, PB Football tournament, Sep 2026.</p></div>
-        <div class="panel"><h3>Education</h3><p>B.Tech, Production and Industrial Engineering, NIT Kurukshetra, 2018&ndash;2022. Grade 9.01.</p></div>
-        <div class="panel"><h3>Leadership</h3><p>Leading 3 analysts and 2 product leads across RM, Endorsements and AHC.</p></div>
+        <div class="panel" data-reveal><h3>Product management</h3><p class="pills"><span>Product discovery</span><span>PRDs and user stories</span><span>RICE / MoSCoW</span><span>A/B testing</span><span>Agile and Scrum</span></p></div>
+        <div class="panel" data-reveal><h3>Data and BI</h3><p class="pills"><span>Python</span><span>SQL</span><span>Google BigQuery</span><span>Power BI</span><span>Amazon QuickSight</span><span>MS Excel</span></p></div>
+        <div class="panel" data-reveal><h3>Tools</h3><p class="pills"><span>Jira</span><span>Postman</span><span>Bitbucket</span><span>Jenkins</span></p></div>
+        <div class="panel award" data-reveal><h3>Awards</h3><p>Pinnacle, Star Performer and Rising Star awards at Policybazaar, 2024&ndash;25.</p><p>Bronze trophy, PB Football tournament, Sep 2026.</p></div>
+        <div class="panel" data-reveal><h3>Education</h3><p>B.Tech, Production and Industrial Engineering, NIT Kurukshetra, 2018&ndash;2022. Grade <b>9.01</b>.</p></div>
+        <div class="panel" data-reveal><h3>Leadership</h3><p>Leading <b>3 analysts</b> and <b>2 product leads</b> across RM, Endorsements and AHC.</p></div>
       </div>
     </section>
 
     <section id="contact" class="sec contact">
-      <h2 class="sec-t"><span class="mono">/04</span> Contact</h2>
-      <p class="big">Building something in insurance, ops or automation? <a href="mailto:tanmaygaba0024@gmail.com">tanmaygaba0024@gmail.com</a></p>
-      <div class="cta">
-        <a class="btn primary" href="resume.pdf" download>Download resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/tanmay-gaba" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="contact-copy">
+        <h2 class="sec-t" data-reveal><span class="mono">/04</span> Contact</h2>
+        <p class="big" data-reveal>Building something in insurance, ops or automation? Let's talk.</p>
+        <a class="mail" href="mailto:tanmaygaba0024@gmail.com" data-reveal>tanmaygaba0024@gmail.com <span aria-hidden="true">&rarr;</span></a>
+        <div class="cta" data-reveal>
+          <a class="btn primary" href="resume.pdf" download>Download resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/tanmay-gaba" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="btn" type="button" id="copyMail">Copy email</button>
+        </div>
+      </div>
+      <!-- The same four layers, stacked again at the bottom. Each one links back to its chapter. -->
+      <div class="mini" id="mini" aria-label="Career layers">
+        <div class="mini-stack">
+          <a class="layer l1" href="#ch-data"><span>Data</span></a>
+          <a class="layer l2" href="#ch-insights"><span>Insights</span></a>
+          <a class="layer l3" href="#ch-process"><span>Process</span></a>
+          <a class="layer l4" href="#ch-product"><span>Product</span></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot mono">&copy; <span id="year">2026</span> Tanmay Gaba</footer>
+  <footer class="foot mono">&copy; <span id="year">2026</span> Tanmay Gaba &middot; <a href="#top">Back to top</a></footer>
+  <a class="totop" id="totop" href="#top" aria-label="Back to top">&uarr;</a>
 
   <script src="site.js" defer></script>
   <script type="module" src="scene.js"></script>
