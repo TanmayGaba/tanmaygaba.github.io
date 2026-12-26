@@ -17,6 +17,11 @@
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="ld-in"><span class="ld-n mono" id="ldNum">0.00</span><span class="ld-t mono">from zero to one</span></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+  </div>
+  <div class="cur-ring" id="curRing" aria-hidden="true"><span id="curTxt"></span></div>
   <a class="skip" href="#work">Skip the animation</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -39,14 +44,14 @@
   <!-- ===== 3D story: layers fall into place as you scroll. Click any layer to jump to it. ===== -->
   <section class="story" id="story" aria-label="From business analyst to product manager">
     <div class="stage">
-      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="scene" aria-hidden="true" data-cursor="drag"></canvas>
       <div class="hud">
         <a class="hud-l" href="#ch-data">Business Analyst</a>
         <span class="hud-track" aria-hidden="true"><span class="hud-fill" id="hudFill"></span></span>
         <a class="hud-r" href="#ch-product">Product Manager</a>
         <span class="hud-step mono" id="hudStep" aria-hidden="true">00 / raw data</span>
       </div>
-      <p class="tip mono" id="tip" aria-hidden="true">Tip: click a layer to jump to it</p>
+      <p class="tip mono" id="tip" aria-hidden="true">Drag to spin &middot; click a layer to jump to it</p>
     </div>
 
     <div class="chapters">
@@ -133,7 +138,7 @@
     </div>
 
     <!-- ===== Zero to one: the method (dial counts 0.0 to 1.0 on scroll) and real cases (card flips 0 to 1) ===== -->
-    <section id="zero-to-one" class="sec zto">
+    <section id="zero-to-one" class="sec zto" data-ghost="zero &rarr; one">
       <h2 class="sec-t" data-reveal><span class="mono">/01</span> Zero to one</h2>
       <p class="sec-lede" data-reveal>How I take a product problem from nothing to shipped. <b>0</b> is a problem hiding in the numbers. <b>1</b> is a product people use every day.</p>
 
@@ -192,7 +197,7 @@
           <button type="button" role="tab" class="ctab" aria-selected="false" data-case="ahc">Health check-up app</button>
         </div>
         <div class="case-wrap">
-          <button type="button" class="flip" id="flip" aria-pressed="false" aria-label="Show before and after">
+          <button type="button" class="flip" id="flip" data-cursor="flip" aria-pressed="false" aria-label="Show before and after">
             <span class="face front">
               <span class="tag0 mono">0 &middot; before</span>
               <b id="c0big">4 days</b>
@@ -213,7 +218,7 @@
       </div>
     </section>
 
-    <section id="work" class="sec">
+    <section id="work" class="sec" data-ghost="selected work">
       <h2 class="sec-t" data-reveal><span class="mono">/02</span> Selected work</h2>
       <div class="filters" role="group" aria-label="Filter projects" data-reveal>
         <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
@@ -263,7 +268,7 @@
       </div>
     </section>
 
-    <section id="experience" class="sec">
+    <section id="experience" class="sec" data-ghost="experience">
       <h2 class="sec-t" data-reveal><span class="mono">/03</span> Experience</h2>
       <ol class="timeline" id="timeline">
         <li id="exp-apm" data-reveal>
@@ -329,7 +334,7 @@
       </ol>
     </section>
 
-    <section id="skills" class="sec">
+    <section id="skills" class="sec" data-ghost="toolkit">
       <h2 class="sec-t" data-reveal><span class="mono">/04</span> Skills and recognition</h2>
       <div class="grid3">
         <div class="panel" data-reveal><h3>Product management</h3><p class="pills"><span>Product discovery</span><span>PRDs and user stories</span><span>RICE / MoSCoW</span><span>A/B testing</span><span>Agile and Scrum</span></p></div>
@@ -341,9 +346,63 @@
       </div>
     </section>
 
-    <section id="contact" class="sec contact">
+    <!-- ===== Off the clock: badminton, football and a little magic ===== -->
+    <section id="play" class="sec play" data-ghost="off the clock">
+      <h2 class="sec-t" data-reveal><span class="mono">/05</span> Off the clock</h2>
+      <p class="sec-lede" data-reveal>Three things that keep me sharp when I am not shipping. Go on, play with them.</p>
+      <div class="hobbies">
+        <article class="hob" data-reveal>
+          <button type="button" class="hob-stage court" id="court" aria-label="Badminton rally. Click to smash." data-cursor="smash">
+            <svg viewBox="0 0 320 170" aria-hidden="true">
+              <line x1="10" y1="150" x2="310" y2="150" class="ground"/>
+              <g class="net"><line x1="160" y1="78" x2="160" y2="150"/><path d="M152 80h16M152 92h16M152 104h16M152 116h16M152 128h16M152 140h16M152 80v70M160 80v70M168 80v70"/></g>
+              <g id="shuttle">
+                <path d="M0 0 L-26 -11 L-24 11 Z" class="feathers"/>
+                <path d="M-8 -3.5 L-24 -9 M-8 3.5 L-24 9 M-8 0 L-26 0" class="feather-lines"/>
+                <circle cx="2" cy="0" r="6" class="cork"/>
+              </g>
+              <text x="160" y="24" text-anchor="middle" class="score mono" id="rally">rally 0</text>
+            </svg>
+          </button>
+          <h3>Badminton</h3>
+          <p>Fast reads and quicker decisions. Pretty close to a product review, with less time to think.</p>
+        </article>
+
+        <article class="hob" data-reveal>
+          <button type="button" class="hob-stage pitch" id="pitch" aria-label="Football. Click to kick the ball." data-cursor="kick">
+            <svg viewBox="0 0 320 170" aria-hidden="true">
+              <path d="M10 150H310M160 150v-6M60 150v-4M260 150v-4" class="ground"/>
+              <g class="goal"><path d="M262 150V92h46v58" /><path d="M262 104h46M262 116h46M262 128h46M262 140h46M274 92v58M286 92v58M298 92v58" class="goal-net"/></g>
+              <g id="ball">
+                <circle r="15" class="ball"/>
+                <path d="M0-6 5.7-1.9 3.5 4.9h-7L-5.7-1.9Z" class="patch"/>
+                <path d="M0-6V-15M5.7-1.9 14.3-4.6M3.5 4.9 8.8 12.1M-3.5 4.9-8.8 12.1M-5.7-1.9-14.3-4.6" class="seam"/>
+              </g>
+              <text x="160" y="24" text-anchor="middle" class="score mono" id="kicks">click to kick</text>
+            </svg>
+          </button>
+          <h3>Football</h3>
+          <p>Bronze trophy at the PB Football tournament, September 2026. Still chasing the final.</p>
+        </article>
+
+        <article class="hob magic" data-reveal>
+          <button type="button" class="hob-stage study" id="wandBtn" aria-label="Lumos: light up the page with wand light" data-cursor="lumos">
+            <svg viewBox="0 0 320 170" aria-hidden="true">
+              <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff4c8"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+              <g class="motes"><circle cx="60" cy="50" r="2.5"/><circle cx="250" cy="40" r="2"/><circle cx="110" cy="120" r="1.8"/><circle cx="280" cy="110" r="2.4"/><circle cx="200" cy="70" r="1.6"/><circle cx="35" cy="100" r="2"/></g>
+              <g class="wand"><path d="M78 140 L214 62" class="wand-body"/><path d="M78 140 L104 125" class="wand-grip"/><circle cx="216" cy="61" r="28" fill="url(#glow)" class="tip-glow"/><circle cx="216" cy="61" r="4" class="tip"/></g>
+              <text x="160" y="24" text-anchor="middle" class="score mono">type lumos</text>
+            </svg>
+          </button>
+          <h3>Harry Potter</h3>
+          <p>My favourite world to escape into. Type <kbd>lumos</kbd> anywhere on this page, or click the wand. <kbd>nox</kbd> puts it out.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="sec contact" data-ghost="say hello">
       <div class="contact-copy">
-        <h2 class="sec-t" data-reveal><span class="mono">/05</span> Contact</h2>
+        <h2 class="sec-t" data-reveal><span class="mono">/06</span> Contact</h2>
         <p class="big" data-reveal>Building something in insurance, ops or automation? Let's talk.</p>
         <a class="mail" href="mailto:tanmaygaba0024@gmail.com" data-reveal>tanmaygaba0024@gmail.com <span aria-hidden="true">&rarr;</span></a>
         <div class="cta" data-reveal>
@@ -353,7 +412,7 @@
         </div>
       </div>
       <!-- The same four layers, stacked again at the bottom. Each one links back to its chapter. -->
-      <div class="mini" id="mini" aria-label="Career layers">
+      <div class="mini" id="mini" aria-label="Career layers" data-cursor="drag">
         <div class="mini-stack">
           <a class="layer l1" href="#ch-data"><span>Data</span></a>
           <a class="layer l2" href="#ch-insights"><span>Insights</span></a>
@@ -364,7 +423,10 @@
     </section>
   </main>
 
-  <footer class="foot mono">&copy; <span id="year">2026</span> Tanmay Gaba &middot; <a href="#top">Back to top</a></footer>
+  <div class="wordmark" id="wordmark" aria-hidden="true">Tanmay Gaba</div>
+  <div class="lumos-veil" id="veil" aria-hidden="true"></div>
+  <div class="lumos-note mono" id="lumosNote" role="status" aria-live="polite"></div>
+  <footer class="foot mono">&copy; <span id="year">2026</span> Tanmay Gaba &middot; built with SQL, curiosity and a little magic &middot; <a href="#top">Back to top</a></footer>
   <a class="totop" id="totop" href="#top" aria-label="Back to top">&uarr;</a>
 
   <script src="site.js" defer></script>

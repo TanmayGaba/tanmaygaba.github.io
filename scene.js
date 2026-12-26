@@ -13,6 +13,7 @@
 */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const STEPS = {
   data:     [0.08, 0.28],
@@ -63,19 +64,32 @@ function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 0.85;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xfaf6f0, 18, 38);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  // studio reflections: gives the rounded cubes and the phone a real, glossy look
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  pmrem.dispose();
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xead9c8, 1.5));
-  const key = new THREE.DirectionalLight(0xfff1e6, 2.2); key.position.set(4, 8, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffc6ad, 1.2); rim.position.set(-6, 3, -5); scene.add(rim);
-
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xead9c8, 0.35));
   const root = new THREE.Group();   // moved left/right for layout
   const stack = new THREE.Group();  // turns slowly
   root.add(stack); scene.add(root);
+
+  const key = new THREE.DirectionalLight(0xfff1e6, 1.8); key.position.set(3, 9, 5);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; key.shadow.bias = -0.0006;
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 7, bottom: -3, near: 1, far: 25 });
+  root.add(key); root.add(key.target); key.target.position.set(0, 1, 0);
+  const rim = new THREE.DirectionalLight(0xffc6ad, 0.9); rim.position.set(-6, 3, -5); scene.add(rim);
+
+  // soft contact shadows land on an invisible floor
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; root.add(floor);
 
   /* ---------- soft shadow under the stack ---------- */
   const shadowTex = (() => {
@@ -102,7 +116,7 @@ function init() {
   const span = ((G - 1) * (S + GAP)) / 2;
   const cubes = new THREE.InstancedMesh(new RoundedBoxGeometry(S, S, S, 2, 0.05), new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.15 }), N);
   const home = [], wild = [], spin = [], delay = [];
-  const cA = new THREE.Color(0xf7e8d5), cB = new THREE.Color(0xffb79c) /* rice cream to salmon */, tmpC = new THREE.Color();
+  const cA = new THREE.Color(0xf0d6b8), cB = new THREE.Color(0xff8f6b) /* rice cream to salmon */, tmpC = new THREE.Color();
   for (let i = 0; i < N; i++) {
     home.push(new THREE.Vector3((i % G) * (S + GAP) - span, S / 2, Math.floor(i / G) * (S + GAP) - span));
     const a = rnd() * Math.PI * 2, r = 2.8 + rnd() * 4.2;
@@ -111,6 +125,7 @@ function init() {
     delay.push(rnd() * 0.4);
     cubes.setColorAt(i, tmpC.copy(cA).lerp(cB, rnd()));
   }
+  cubes.castShadow = true; cubes.receiveShadow = true;
   stack.add(cubes);
   const dummy = new THREE.Object3D();
 
@@ -119,8 +134,9 @@ function init() {
   const barH = [0.45, 0.7, 0.55, 0.85, 1.0];
   const bars = barH.map((h, i) => {
     const m = new THREE.Mesh(new RoundedBoxGeometry(0.36, h, 0.36, 2, 0.05),
-      new THREE.MeshStandardMaterial({ color: new THREE.Color(0xa6e3d3).lerp(new THREE.Color(0x3fae98), i / 4), roughness: 0.35, metalness: 0.05 }));
+      new THREE.MeshStandardMaterial({ color: new THREE.Color(0x86d3be).lerp(new THREE.Color(0x22977f), i / 4), roughness: 0.35, metalness: 0.05 }));
     m.userData = { x: -1.16 + i * 0.58, y: BASE_TOP + h / 2, z: (i % 2 ? 0.4 : -0.4) };
+    m.castShadow = true; m.receiveShadow = true;
     m.visible = false; stack.add(m); return m;
   });
 
@@ -154,6 +170,7 @@ function init() {
   screen.position.z = 0.052; phone.add(screen);
   const screenBack = screen.clone(); screenBack.position.z = -0.052; screenBack.rotation.y = Math.PI; phone.add(screenBack); // screen on both faces, so it never shows a blank back while turning
   const PHONE_Y = PLATE_Y + 0.05 + 0.975;
+  phone.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   phone.visible = false; stack.add(phone);
 
   /* bots that orbit the phone */
@@ -205,6 +222,14 @@ function init() {
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
 
+  /* ---------- interaction state: cursor repels loose cubes, drag spins the stack, hover lifts a layer ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9), tagged = [];
+  const localRay = new THREE.Ray(), inv = new THREE.Matrix4(), tmpV = new THREE.Vector3(), tmpP = new THREE.Vector3();
+  const push = Array.from({ length: N }, () => new THREE.Vector3());
+  let pointerIn = false, hoverObj = null;
+  let spinUser = 0, spinVel = 0, dragging = false, dragMoved = false, lastX = 0, downX = 0;
+  const lift = new Map();
+
   function scrollProgress() {
     const r = story.getBoundingClientRect();
     return clamp01(-r.top / Math.max(1, r.height - innerHeight));
@@ -221,7 +246,11 @@ function init() {
     camera.lookAt(root.position.x * 0.55, ty, 0);
     if (!wide) camera.lookAt(0, ty - 2.4, 0); // phones: object sits in the top half, text below
 
-    stack.rotation.y = -0.5 + time * 0.12 + p * Math.PI * 0.9 + easeInOut(seg(p, STEPS.finale)) * Math.PI * 2;
+    if (!dragging) { spinUser += spinVel; spinVel *= 0.94; }
+    stack.rotation.y = -0.5 + time * 0.12 + p * Math.PI * 0.9 + easeInOut(seg(p, STEPS.finale)) * Math.PI * 2 + spinUser;
+    stack.updateMatrixWorld();
+    const repel = pointerIn && !reduced;
+    if (repel) { ray.setFromCamera(ndc, camera); inv.copy(stack.matrixWorld).invert(); localRay.copy(ray.ray).applyMatrix4(inv); }
     dust.rotation.y = time * 0.01;
 
     // 01 data
@@ -233,11 +262,20 @@ function init() {
         lerp(wild[i].x, home[i].x, t),
         lerp(wild[i].y + Math.sin(time * 0.8 + i) * 0.25, home[i].y, t),
         lerp(wild[i].z, home[i].z, t));
-      dummy.rotation.set(spin[i].x * (time * 0.6 + 3) * f, spin[i].y * (time * 0.6 + 3) * f, spin[i].z * f * 2);
+      // cursor pushes loose cubes away; the push fades out as they lock into the base
+      if (repel && f > 0.02) {
+        localRay.closestPointToPoint(dummy.position, tmpP);
+        const d = dummy.position.distanceTo(tmpP);
+        if (d < 1.5) push[i].lerp(tmpV.copy(dummy.position).sub(tmpP).normalize().multiplyScalar((1.5 - d) * 1.8 * f), 0.18);
+        else push[i].multiplyScalar(0.94);
+      } else push[i].multiplyScalar(0.9);
+      dummy.position.add(push[i]);
+      dummy.rotation.set(spin[i].x * (time * 0.6 + 3) * f + push[i].y, spin[i].y * (time * 0.6 + 3) * f + push[i].x, spin[i].z * f * 2);
       dummy.updateMatrix(); cubes.setMatrixAt(i, dummy.matrix);
     }
     cubes.instanceMatrix.needsUpdate = true;
     shadow.material.opacity = 0.2 + 0.6 * pd;
+    floor.material.opacity = 0.1 * easeInOut(pd); // no stray shadows while cubes are still flying
 
     // 02 insights: bars drop one by one
     const pi = seg(p, STEPS.insights);
@@ -276,6 +314,12 @@ function init() {
       b.obj.lookAt(camera.position); // face the viewer
     });
 
+    // hover: the layer under the cursor grows a little
+    [...bars, plate, phone, bubble, voice, doc].forEach((o) => {
+      const cur = lift.get(o) || 1, target = o === hoverObj ? 1.1 : 1;
+      const v = cur + (target - cur) * 0.15; lift.set(o, v); o.scale.setScalar(v);
+    });
+
     // 05 finale
     const pf = easeOut(seg(p, STEPS.finale));
     halo.material.opacity = pf * 0.75;
@@ -293,22 +337,45 @@ function init() {
 
   /* ---------- click a layer to jump to its chapter or project ---------- */
   const tip = document.getElementById('tip');
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tagged = [];
   const tag = (obj, id) => { obj.userData.go = id; tagged.push(obj); };
   tag(cubes, 'ch-data'); bars.forEach((b) => tag(b, 'ch-insights')); tag(plate, 'ch-process'); tag(ring, 'ch-process');
   tag(phone, 'ch-product'); tag(bubble, 'work-whatsapp'); tag(voice, 'work-voice'); tag(doc, 'work-ocr');
-  function pick(e) {
+  function setNdc(e) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  }
+  function pick() {
     ray.setFromCamera(ndc, camera);
     for (const h of ray.intersectObjects(tagged.filter((o) => o.visible), true)) {
       let o = h.object; while (o && !o.userData.go) o = o.parent;
-      if (o) return o.userData.go;
+      if (o) return o;
     }
     return null;
   }
-  canvas.addEventListener('pointermove', (e) => canvas.classList.toggle('hot', !!pick(e)));
-  canvas.addEventListener('click', (e) => { const id = pick(e); if (id && window.goTo) window.goTo(id); });
+  // the canvas sits under the text layer, so listen on the window and test the point
+  window.addEventListener('pointermove', (e) => {
+    setNdc(e);
+    const r = canvas.getBoundingClientRect();
+    pointerIn = e.pointerType === 'mouse' && e.clientY > r.top && e.clientY < r.bottom;
+    if (dragging) {
+      const dx = e.clientX - lastX; lastX = e.clientX;
+      if (Math.abs(e.clientX - downX) > 5) dragMoved = true;
+      spinVel = dx * 0.006; spinUser += spinVel;
+      return;
+    }
+    hoverObj = e.target === canvas ? pick() : null;
+    canvas.classList.toggle('hot', !!hoverObj);
+  }, { passive: true });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    dragging = true; dragMoved = false; lastX = downX = e.clientX; canvas.classList.add('grab');
+  });
+  window.addEventListener('pointerup', () => { dragging = false; canvas.classList.remove('grab'); });
+  canvas.addEventListener('click', (e) => {
+    if (dragMoved) return; // that was a drag, not a click
+    setNdc(e); const o = pick();
+    if (o && window.goTo) window.goTo(o.userData.go);
+  });
 
   resize();
 
@@ -323,7 +390,7 @@ function init() {
     raf = requestAnimationFrame(frame);
   }
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; clock.start(); raf = requestAnimationFrame(frame); }
+    if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(frame); }
     else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
   }).observe(story);
 }
