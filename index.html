@@ -151,6 +151,59 @@
             </svg>
             <div class="dial-in"><b id="dialNum">0.0</b><span id="dialLbl">Problem</span></div>
           </div>
+          <!-- Sketch to shipped: a pencil wireframe of the PB App check-up screen, painted into colour as the dial moves -->
+          <figure class="polaroid" id="sketch">
+            <span class="tape"></span>
+            <svg viewBox="0 0 220 200">
+              <defs>
+                <filter id="rough" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+                <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".8" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+                <pattern id="hatch" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3.5" stroke="#9a94a3" stroke-width=".55"/></pattern>
+                <clipPath id="skClip"><rect id="skClipR" x="0" y="0" width="220" height="200"/></clipPath>
+                <mask id="skMask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="200">
+                  <g class="sk-strokes" filter="url(#rough)" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round">
+                    <path d="M-10 10Q110 0 230 12"/>
+                    <path d="M230 36Q110 46 -10 34"/>
+                    <path d="M-10 62Q110 52 230 64"/>
+                    <path d="M230 88Q110 98 -10 86"/>
+                    <path d="M-10 114Q110 104 230 116"/>
+                    <path d="M230 140Q110 150 -10 138"/>
+                    <path d="M-10 166Q110 156 230 168"/>
+                    <path d="M230 192Q110 202 -10 190"/>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="220" height="200" fill="#fbf4ea"/>
+              <g class="sk-pencil" clip-path="url(#skClip)" filter="url(#pencil)"></g>
+              <g class="sk-color" mask="url(#skMask)">
+                <ellipse class="u-shadow" cx="110" cy="194" rx="48" ry="4"/>
+                <rect class="u-phone" x="62" y="8" width="96" height="184" rx="16"/>
+                <rect class="u-screen" x="67.5" y="14" width="85" height="172" rx="11"/>
+                <rect class="u-notch" x="98" y="17.5" width="24" height="4.5" rx="2.25"/>
+                <text class="u-h" x="74" y="37">Health check-up</text>
+                <text class="u-s" x="74" y="48">Pick a day</text>
+                <g class="u-days">
+                  <rect x="74" y="53" width="16" height="20" rx="4"/><rect class="on" x="93" y="53" width="16" height="20" rx="4"/><rect x="112" y="53" width="16" height="20" rx="4"/><rect x="131" y="53" width="16" height="20" rx="4"/>
+                  <text x="82" y="65.5">12</text><text class="on" x="101" y="65.5">13</text><text x="120" y="65.5">14</text><text x="139" y="65.5">15</text>
+                </g>
+                <text class="u-s" x="74" y="87">Pick a slot</text>
+                <g class="u-slots">
+                  <rect x="74" y="92" width="35" height="12" rx="6"/><rect class="on" x="112" y="92" width="35" height="12" rx="6"/><rect x="74" y="108" width="35" height="12" rx="6"/><rect x="112" y="108" width="35" height="12" rx="6"/>
+                  <text x="91.5" y="100">8:00</text><text class="on" x="129.5" y="100">9:30</text><text x="91.5" y="116">11:00</text><text x="129.5" y="116">4:30</text>
+                </g>
+                <rect class="u-card" x="74" y="128" width="73" height="24" rx="6"/>
+                <text class="u-ct" x="79" y="138.5">Full body check-up</text>
+                <text class="u-cs" x="79" y="146.5">Home sample &middot; 13 Jan</text>
+                <rect class="u-cta" x="74" y="160" width="73" height="16" rx="8"/>
+                <text class="u-cta-t" x="110.5" y="170.3">Book now</text>
+                <g class="u-badge"><circle cx="184" cy="46" r="20"/><text class="u-bt" x="184" y="49.5">70%</text><text class="u-bl" x="184" y="77">booked in-app</text></g>
+                <g class="u-toast"><rect x="10" y="118" width="62" height="22" rx="11"/><circle cx="22" cy="129" r="6"/><path class="u-tick" d="M19.2 129l2 2 3.8-4"/><text x="31" y="131.4">Booked</text></g>
+                <path class="u-spark" d="M196 112v8M192 116h8M26 70v7M22.5 73.5h7"/>
+              </g>
+              <g class="sk-brush" id="skBrush"></g>
+            </svg>
+            <figcaption><span class="mono">sketch &rarr; shipped</span><b class="mono" id="skState">shipped &check;</b></figcaption>
+          </figure>
         </div>
 
         <ol class="zto-steps" id="ztoSteps">
@@ -429,6 +482,7 @@
   <footer class="foot mono">&copy; <span id="year">2026</span> Tanmay Gaba &middot; built with SQL, curiosity and a little magic &middot; <a href="#top">Back to top</a></footer>
   <a class="totop" id="totop" href="#top" aria-label="Back to top">&uarr;</a>
 
+  <script src="paint.js" defer></script>
   <script src="site.js" defer></script>
   <script type="module" src="scene.js"></script>
 </body>

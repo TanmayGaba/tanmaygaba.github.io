@@ -107,6 +107,7 @@
     dialLbl.textContent = steps[idx].dataset.l;
     dialFg.style.setProperty('--off', String(100 - v * 100));
     dial.classList.toggle('done', v === 1);
+    window.dispatchEvent(new CustomEvent('zto', { detail: v })); // paint.js colours the sketch polaroid
     if (!reduced) { dial.classList.remove('bump'); void dial.offsetWidth; dial.classList.add('bump'); }
   }
 
@@ -221,24 +222,7 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---- split the headline into words and the wordmark into letters ---- */
-  var h1 = $('.hero h1'), wi = 0;
-  function splitWords(node) {
-    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) {
-        var frag = doc.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(' ')); return; }
-          var w = doc.createElement('span'), inner = doc.createElement('span');
-          w.className = 'w'; inner.textContent = part; inner.style.setProperty('--i', wi++);
-          w.appendChild(inner); frag.appendChild(w);
-        });
-        n.parentNode.replaceChild(frag, n);
-      } else if (n.nodeType === 1) splitWords(n);
-    });
-  }
-  if (h1) { h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); splitWords(h1); }
+  /* ---- split the wordmark into letters (the headline is painted by paint.js) ---- */
   var wm = $('#wordmark');
   if (wm) wm.innerHTML = wm.textContent.split('').map(function (c, i) {
     return c === ' ' ? ' ' : '<span class="ch" style="--i:' + i + '">' + c + '</span>';
